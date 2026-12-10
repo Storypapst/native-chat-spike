@@ -1,0 +1,462 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0972AFA460DA9EDAD1771D88 /* TimelineModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC67C48B3E0F57B808F5C135 /* TimelineModel.swift */; };
+		174231798C2A3FAB5D4246F3 /* MatrixRustSDK in Frameworks */ = {isa = PBXBuildFile; productRef = DE88DBC6531124BD7E6926F7 /* MatrixRustSDK */; };
+		2AEBADFE4FCA6969CC24D1B2 /* SecretStorageCryptoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 030A9B3A31CF182C8BFEA180 /* SecretStorageCryptoTests.swift */; };
+		5124C5291AFDAE4704E457C3 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC9A6187B2C12E2360C8C52F /* Config.swift */; };
+		947D0680AC785222BC9E8AB8 /* PasswordRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = C57C56452E442AAD740B329A /* PasswordRecovery.swift */; };
+		B94845EE5E1367CAB801C0F4 /* SpikeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D94F39E884FC5784CB6CEB1 /* SpikeApp.swift */; };
+		BFC841452EE550D12A776E85 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3EEC466FD9C5B9605231F8E /* AppModel.swift */; };
+		C2269C3001F5227B389FEAC8 /* SecretStorageCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD50D267C6D2EF23EDD3596 /* SecretStorageCrypto.swift */; };
+		CE97888CF3BE9F5AE63D0A58 /* CryptoGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41C3A2AA230DC42F8DDE3387 /* CryptoGuard.swift */; };
+		D3BC7921AF4A1D7A55451286 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5BFE73AA59EAEB4BDA4E270 /* Keychain.swift */; };
+		DA458DA6B688BCE5980FAFBD /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D213FA655D15298F83A3748F /* AuthService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E8B83D831817CA3C4DF2E5B0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D63AD1AAD922D509E6FDB01E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 754B750D00BFD3DA463CF32C;
+			remoteInfo = NativeChatSpike;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		030A9B3A31CF182C8BFEA180 /* SecretStorageCryptoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecretStorageCryptoTests.swift; sourceTree = "<group>"; };
+		4098F3429BACE8622F691D7D /* NativeChatSpikeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NativeChatSpikeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		41C3A2AA230DC42F8DDE3387 /* CryptoGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoGuard.swift; sourceTree = "<group>"; };
+		7D94F39E884FC5784CB6CEB1 /* SpikeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeApp.swift; sourceTree = "<group>"; };
+		8FD50D267C6D2EF23EDD3596 /* SecretStorageCrypto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecretStorageCrypto.swift; sourceTree = "<group>"; };
+		A5BFE73AA59EAEB4BDA4E270 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
+		A6AC2236EC39D455009AAC40 /* NativeChatSpike.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NativeChatSpike.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC67C48B3E0F57B808F5C135 /* TimelineModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineModel.swift; sourceTree = "<group>"; };
+		C3EEC466FD9C5B9605231F8E /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		C57C56452E442AAD740B329A /* PasswordRecovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordRecovery.swift; sourceTree = "<group>"; };
+		D213FA655D15298F83A3748F /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		DC9A6187B2C12E2360C8C52F /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		43BBA8009CBE0A321F3CE394 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				174231798C2A3FAB5D4246F3 /* MatrixRustSDK in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		57E0CC7027C1C3CEC706F522 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C3EEC466FD9C5B9605231F8E /* AppModel.swift */,
+				D213FA655D15298F83A3748F /* AuthService.swift */,
+				DC9A6187B2C12E2360C8C52F /* Config.swift */,
+				41C3A2AA230DC42F8DDE3387 /* CryptoGuard.swift */,
+				A5BFE73AA59EAEB4BDA4E270 /* Keychain.swift */,
+				C57C56452E442AAD740B329A /* PasswordRecovery.swift */,
+				8FD50D267C6D2EF23EDD3596 /* SecretStorageCrypto.swift */,
+				7D94F39E884FC5784CB6CEB1 /* SpikeApp.swift */,
+				BC67C48B3E0F57B808F5C135 /* TimelineModel.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		817B85D4554BF29E5C29301A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A6AC2236EC39D455009AAC40 /* NativeChatSpike.app */,
+				4098F3429BACE8622F691D7D /* NativeChatSpikeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A60A55337E187CE284DB02CA = {
+			isa = PBXGroup;
+			children = (
+				57E0CC7027C1C3CEC706F522 /* App */,
+				E74263DB56BC6361C6A8CA6F /* Tests */,
+				817B85D4554BF29E5C29301A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E74263DB56BC6361C6A8CA6F /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				030A9B3A31CF182C8BFEA180 /* SecretStorageCryptoTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		16049ABAAB8E5CBE8859764A /* NativeChatSpikeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0BD83FBC6AF4F1C108845980 /* Build configuration list for PBXNativeTarget "NativeChatSpikeTests" */;
+			buildPhases = (
+				4C2F9867E8422FA0614AC410 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0966AA8ECEE80ADC95A4211B /* PBXTargetDependency */,
+			);
+			name = NativeChatSpikeTests;
+			packageProductDependencies = (
+			);
+			productName = NativeChatSpikeTests;
+			productReference = 4098F3429BACE8622F691D7D /* NativeChatSpikeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		754B750D00BFD3DA463CF32C /* NativeChatSpike */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6644EEEC9C6CD5FA500B8416 /* Build configuration list for PBXNativeTarget "NativeChatSpike" */;
+			buildPhases = (
+				B3230DE6EB7976CE98E1CA95 /* Sources */,
+				43BBA8009CBE0A321F3CE394 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NativeChatSpike;
+			packageProductDependencies = (
+				DE88DBC6531124BD7E6926F7 /* MatrixRustSDK */,
+			);
+			productName = NativeChatSpike;
+			productReference = A6AC2236EC39D455009AAC40 /* NativeChatSpike.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D63AD1AAD922D509E6FDB01E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					754B750D00BFD3DA463CF32C = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 774859E793357829430FFD7F /* Build configuration list for PBXProject "NativeChatSpike" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A60A55337E187CE284DB02CA;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				FBDD904AAC2B7318B01F1489 /* XCRemoteSwiftPackageReference "matrix-rust-components-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 817B85D4554BF29E5C29301A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				754B750D00BFD3DA463CF32C /* NativeChatSpike */,
+				16049ABAAB8E5CBE8859764A /* NativeChatSpikeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4C2F9867E8422FA0614AC410 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2AEBADFE4FCA6969CC24D1B2 /* SecretStorageCryptoTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B3230DE6EB7976CE98E1CA95 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BFC841452EE550D12A776E85 /* AppModel.swift in Sources */,
+				DA458DA6B688BCE5980FAFBD /* AuthService.swift in Sources */,
+				5124C5291AFDAE4704E457C3 /* Config.swift in Sources */,
+				CE97888CF3BE9F5AE63D0A58 /* CryptoGuard.swift in Sources */,
+				D3BC7921AF4A1D7A55451286 /* Keychain.swift in Sources */,
+				947D0680AC785222BC9E8AB8 /* PasswordRecovery.swift in Sources */,
+				C2269C3001F5227B389FEAC8 /* SecretStorageCrypto.swift in Sources */,
+				B94845EE5E1367CAB801C0F4 /* SpikeApp.swift in Sources */,
+				0972AFA460DA9EDAD1771D88 /* TimelineModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0966AA8ECEE80ADC95A4211B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 754B750D00BFD3DA463CF32C /* NativeChatSpike */;
+			targetProxy = E8B83D831817CA3C4DF2E5B0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		27763D30879BA14768D31E81 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5803CC7A93019526E8DD5E74 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7872C26C6A51794698F592A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Spike iOS";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.storypapst.nativechatspike;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		7A9436732A6C6444379AA435 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Spike iOS";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.storypapst.nativechatspike;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B42905F5743A9743D4CCFA01 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.storypapst.NativeChatSpikeTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NativeChatSpike.app/NativeChatSpike";
+			};
+			name = Release;
+		};
+		CC705F50D6783B43977A4677 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.storypapst.NativeChatSpikeTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NativeChatSpike.app/NativeChatSpike";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0BD83FBC6AF4F1C108845980 /* Build configuration list for PBXNativeTarget "NativeChatSpikeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CC705F50D6783B43977A4677 /* Debug */,
+				B42905F5743A9743D4CCFA01 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6644EEEC9C6CD5FA500B8416 /* Build configuration list for PBXNativeTarget "NativeChatSpike" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A9436732A6C6444379AA435 /* Debug */,
+				7872C26C6A51794698F592A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		774859E793357829430FFD7F /* Build configuration list for PBXProject "NativeChatSpike" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5803CC7A93019526E8DD5E74 /* Debug */,
+				27763D30879BA14768D31E81 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		FBDD904AAC2B7318B01F1489 /* XCRemoteSwiftPackageReference "matrix-rust-components-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/element-hq/matrix-rust-components-swift";
+			requirement = {
+				kind = exactVersion;
+				version = 26.12.08;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DE88DBC6531124BD7E6926F7 /* MatrixRustSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FBDD904AAC2B7318B01F1489 /* XCRemoteSwiftPackageReference "matrix-rust-components-swift" */;
+			productName = MatrixRustSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D63AD1AAD922D509E6FDB01E /* Project object */;
+}

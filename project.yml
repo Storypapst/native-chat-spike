@@ -1,0 +1,43 @@
+name: NativeChatSpike
+options:
+  bundleIdPrefix: de.storypapst
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  MatrixRustSDK:
+    url: https://github.com/element-hq/matrix-rust-components-swift
+    exactVersion: 26.12.08
+targets:
+  NativeChatSpike:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: MatrixRustSDK
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.storypapst.nativechatspike
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Spike iOS
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+  NativeChatSpikeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: NativeChatSpike
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+schemes:
+  NativeChatSpike:
+    build:
+      targets:
+        NativeChatSpike: all
+        NativeChatSpikeTests: [test]
+    test:
+      targets: [NativeChatSpikeTests]
