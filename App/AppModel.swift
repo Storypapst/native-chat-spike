@@ -1,5 +1,6 @@
 import Foundation
 import MatrixRustSDK
+import Security
 
 /// App state: login, Matrix client, sync, recovery, logout.
 @MainActor
@@ -66,13 +67,49 @@ final class AppModel: ObservableObject {
         return base.appendingPathComponent("matrix-session", isDirectory: true)
     }
 
+    /// Random passphrase for the encrypted SQLite stores (crypto store included), Keychain only.
+    private static func storePassphrase() -> String {
+        if let existing = Keychain.get(.matrixStorePassphrase) { return existing }
+        var bytes = [UInt8](repeating: 0, count: 32)
+        _ = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
+        let passphrase = Data(bytes).base64EncodedString()
+        Keychain.set(passphrase, for: .matrixStorePassphrase)
+        return passphrase
+    }
+
+    /// Keeps the session store out of backups and encrypted at rest by iOS.
+    private static func protectStore() throws {
+        var url = storeURL
+        try FileManager.default.setAttributes(
+            [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: url.path)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try url.setResourceValues(values)
+    }
+
+    #if DEBUG
+    /// Debug-only test hook: start from Keycloak tokens handed in by a test runner
+    /// (launch environment). No password, so password recovery cannot run.
+    func loginWithKeycloakTokens(access: String, refresh: String) async {
+        Keychain.set(access, for: .keycloakAccessToken)
+        Keychain.set(refresh, for: .keycloakRefreshToken)
+        await run("Matrix token") {
+            let creds = try await AuthService.matrixToken()
+            try await self.start(with: creds)
+            self.recoveryStatus = "not run: started from tokens, no password available"
+        }
+    }
+    #endif
+
     private func start(with creds: MatrixCredentials) async throws {
         await stopClient()
         try FileManager.default.createDirectory(at: Self.storeURL, withIntermediateDirectories: true)
+        try Self.protectStore()
         let path = Self.storeURL.path
         let client = try await ClientBuilder()
             .homeserverUrl(url: creds.homeserverUrl)
-            .sessionPaths(dataPath: path, cachePath: path)
+            .sqliteStore(config: SqliteStoreBuilder(dataPath: path, cachePath: path)
+                .passphrase(passphrase: Self.storePassphrase()))
             .slidingSyncVersionBuilder(versionBuilder: .unstable)
             .autoEnableBackups(autoEnableBackups: CryptoGuard.autoEnableBackups)
             .autoEnableCrossSigning(autoEnableCrossSigning: CryptoGuard.autoEnableCrossSigning)

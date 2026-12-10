@@ -7,7 +7,7 @@ enum Keychain {
 
     enum Key: String, CaseIterable {
         case keycloakAccessToken, keycloakRefreshToken
-        case matrixDeviceId, matrixSession
+        case matrixDeviceId, matrixSession, matrixStorePassphrase
     }
 
     static func set(_ value: String?, for key: Key) {

@@ -9,7 +9,20 @@ struct SpikeApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(model)
-                .task { await model.restoreOnLaunch() }
+                .task {
+                    await model.restoreOnLaunch()
+                    #if DEBUG
+                    // Test hook for automated runs; values come only from the launch environment.
+                    let env = ProcessInfo.processInfo.environment
+                    if model.phase == .loggedOut {
+                        if let user = env["SPIKE_USERNAME"], let password = env["SPIKE_PASSWORD"] {
+                            await model.login(username: user, password: password)
+                        } else if let access = env["SPIKE_KC_ACCESS"], let refresh = env["SPIKE_KC_REFRESH"] {
+                            await model.loginWithKeycloakTokens(access: access, refresh: refresh)
+                        }
+                    }
+                    #endif
+                }
         }
     }
 }
