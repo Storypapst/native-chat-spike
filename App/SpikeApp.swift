@@ -14,6 +14,9 @@ struct SpikeApp: App {
                     #if DEBUG
                     // Test hook for automated runs; values come only from the launch environment.
                     let env = ProcessInfo.processInfo.environment
+                    if env["SPIKE_LOGOUT"] == "1", model.phase != .loggedOut {
+                        await model.logout()
+                    }
                     if model.phase == .loggedOut {
                         if let user = env["SPIKE_USERNAME"], let password = env["SPIKE_PASSWORD"] {
                             await model.login(username: user, password: password)

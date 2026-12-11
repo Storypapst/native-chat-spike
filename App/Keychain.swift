@@ -10,16 +10,17 @@ enum Keychain {
         case matrixDeviceId, matrixSession, matrixStorePassphrase
     }
 
-    static func set(_ value: String?, for key: Key) {
+    @discardableResult
+    static func set(_ value: String?, for key: Key) -> Bool {
         let base: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
                                    kSecAttrService as String: service,
                                    kSecAttrAccount as String: key.rawValue]
         SecItemDelete(base as CFDictionary)
-        guard let value else { return }
+        guard let value else { return true }
         var add = base
         add[kSecValueData as String] = Data(value.utf8)
         add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        SecItemAdd(add as CFDictionary, nil)
+        return SecItemAdd(add as CFDictionary, nil) == errSecSuccess
     }
 
     static func get(_ key: Key) -> String? {

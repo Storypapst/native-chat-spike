@@ -68,12 +68,15 @@ final class AppModel: ObservableObject {
     }
 
     /// Random passphrase for the encrypted SQLite stores (crypto store included), Keychain only.
-    private static func storePassphrase() -> String {
+    /// Fails closed: no store without a random, persisted passphrase.
+    private static func storePassphrase() throws -> String {
+        struct StoreKeyError: LocalizedError { var errorDescription: String? { "Store passphrase unavailable (random or Keychain failure)" } }
         if let existing = Keychain.get(.matrixStorePassphrase) { return existing }
         var bytes = [UInt8](repeating: 0, count: 32)
-        _ = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
+        guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else { throw StoreKeyError() }
         let passphrase = Data(bytes).base64EncodedString()
-        Keychain.set(passphrase, for: .matrixStorePassphrase)
+        guard Keychain.set(passphrase, for: .matrixStorePassphrase),
+              Keychain.get(.matrixStorePassphrase) == passphrase else { throw StoreKeyError() }
         return passphrase
     }
 
@@ -105,11 +108,14 @@ final class AppModel: ObservableObject {
         await stopClient()
         try FileManager.default.createDirectory(at: Self.storeURL, withIntermediateDirectories: true)
         try Self.protectStore()
-        let path = Self.storeURL.path
+        // One store per Matrix user: a crypto store must never be shared between accounts.
+        let userStore = Self.storeURL.appendingPathComponent(PasswordRecovery.pathEncode(creds.userId), isDirectory: true)
+        try FileManager.default.createDirectory(at: userStore, withIntermediateDirectories: true)
+        let path = userStore.path
         let client = try await ClientBuilder()
             .homeserverUrl(url: creds.homeserverUrl)
             .sqliteStore(config: SqliteStoreBuilder(dataPath: path, cachePath: path)
-                .passphrase(passphrase: Self.storePassphrase()))
+                .passphrase(passphrase: try Self.storePassphrase()))
             .slidingSyncVersionBuilder(versionBuilder: .unstable)
             .autoEnableBackups(autoEnableBackups: CryptoGuard.autoEnableBackups)
             .autoEnableCrossSigning(autoEnableCrossSigning: CryptoGuard.autoEnableCrossSigning)
