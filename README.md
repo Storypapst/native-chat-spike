@@ -3,13 +3,13 @@
 Private experiment, not distributed.
 
 Question: can a native SwiftUI app using matrix-rust-sdk read and write the same
-end-to-end-encrypted chat history as the ORISO web app on Dev?
+end-to-end-encrypted chat history as the ORISO web app (Dev or PreDev)?
 
 ## Run
 
 1. `brew install xcodegen` (only needed after changing `project.yml`; run `xcodegen generate`).
 2. Open `NativeChatSpike.xcodeproj`, pick the scheme `NativeChatSpike` and an iOS 17+ simulator, then press Run.
-3. Log in with an ORISO Dev account.
+3. Pick Dev or PreDev on the login screen and log in.
 
 Tests: `xcodebuild test -project NativeChatSpike.xcodeproj -scheme NativeChatSpike -destination 'platform=iOS Simulator,name=iPhone 17'`
 

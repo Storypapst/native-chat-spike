@@ -46,11 +46,17 @@ struct LoginView: View {
     @EnvironmentObject var model: AppModel
     @State private var username = ""
     @State private var password = ""
+    @State private var environment = Config.environment
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("ORISO Dev") {
+                Picker("Environment", selection: $environment) {
+                    ForEach(Config.Environment.allCases) { Text($0.label).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .onChange(of: environment) { Config.environment = environment }
+                Section("ORISO \(environment.label)") {
                     TextField("Username", text: $username)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
